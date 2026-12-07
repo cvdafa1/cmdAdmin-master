@@ -1,0 +1,128 @@
+# ============================================
+# 公共配置 (application.yml)
+# 所有环境共享的配置放在这里
+# ============================================
+
+
+spring:
+  application:
+    name: cmd-admin
+
+  # 默认激活 MySQL 数据库配置
+  # 可选值: mysql, postgresql, postgresql-dev
+  profiles:
+    active: postgresql
+
+  # 数据源配置 - 由具体环境配置文件覆盖
+  datasource:
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # JPA 配置 - 由具体环境配置文件覆盖
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        format_sql: true
+
+  # SQL 初始化配置 - 由具体环境配置文件覆盖
+  sql:
+    init:
+      mode: always
+
+  # Redis 配置 - 由具体环境配置文件覆盖
+  data:
+    redis:
+      port: 6379
+      password: 123456
+      database: 0
+      timeout: 6000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-wait: -1ms
+          max-idle: 8
+          min-idle: 0
+
+  # 文件上传配置 - 公共配置
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+  # Jackson 配置 - 公共配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+# ============================================
+# 服务器配置 - 公共配置
+# ============================================
+server:
+  port: 8081
+  servlet:
+    context-path: /api/
+
+# ============================================
+# JWT 配置 - 公共配置
+# ============================================
+jwt:
+  secret: your-secret-key-here-must-be-at-least-256-bits-long-for-security
+  expiration: 86400000
+  refresh-expiration: 604800000
+  redis-key-prefix: "jwt:token:"
+
+# ============================================
+# 安全配置 - 匿名访问路径 - 公共配置
+# ============================================
+security:
+  permit-all:
+    - /api/auth/login
+    - /api/auth/logout
+    - /auth/login
+    - /auth/captcha
+    - /actuator/**
+    - /upload/**
+    - /swagger-ui/**
+    - /v3/api-docs/**
+
+# ============================================
+# 演示环境配置 - 公共配置
+# ============================================
+demo:
+  enabled: false
+
+# ============================================
+# 文件上传路径 - 公共配置
+# ============================================
+file:
+  upload:
+    path: ./uploads
+
+# ============================================
+# 高德地图配置 - 公共配置
+# ============================================
+amap:
+  key: ${amap.key:}
+  security:
+    config: ${amap.security.config:}
+
+# ============================================
+# 日志配置 - 公共配置 (基础级别)
+# ============================================
+logging:
+  level:
+    root: INFO
+    com.cmdadmin: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+app:
+  name: UserManager
+  version: 1.0.0
+  upload-dir: "D:/upload/"

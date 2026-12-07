@@ -1,0 +1,40 @@
+# ============================================
+# PostgreSQL 数据库配置 (application-postgresql.yml)
+# ============================================
+# 数据源配置 - PostgreSQL
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cmdadmin
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  # JPA 配置
+  jpa:
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        show_sql: true
+        use_sql_comments: false
+        jdbc:
+          lob:
+            non_contextual_creation: true
+    open-in-view: false
+
+  # SQL 初始化配置 - PostgreSQL 脚本
+  sql:
+    init:
+      schema-locations: classpath:db/schema-postgresql.sql
+      data-locations: classpath:db/data-postgresql.sql
+
+# 日志配置 - 生产环境简洁日志
+logging:
+  level:
+    root: WARN
+    com.cmdadmin: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: off
+    org.hibernate.type.descriptor.sql.BasicBinder: off
